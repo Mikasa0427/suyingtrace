@@ -1,0 +1,14 @@
+# 上游规则仓库（只读参考，不提交）
+upstream/
+
+# Python 缓存
+__pycache__/
+*.pyc
+
+# 按手册要求不提交的内容
+cases/
+*.evtx
+tools/sigcheck*.exe
+report/shots/_raw/
+report/video/*.mp4
+*.egg-info/
