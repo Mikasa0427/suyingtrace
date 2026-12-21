@@ -9,6 +9,8 @@ description = "Windows 主机自启动取证：采集、研判与可复核报告
 requires-python = ">=3.10"
 dependencies = [
     "pyyaml",
+    "psutil",
+    "python-evtx",
 ]
 
 [tool.setuptools.packages.find]
