@@ -1,0 +1,37 @@
+[Script Info]
+Title: SuyingTrace 3min
+ScriptType: v4.00+
+PlayResX: 2580
+PlayResY: 1390
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Microsoft YaHei,58,&H00FFFFFF,&H000000FF,&H99000000,&H00000000,0,0,0,0,100,100,0,0,3,16,0,2,80,80,72,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.60,0:00:06.00,Default,,0,0,0,,溯影，一个 Windows 主机取证的小工具
+Dialogue: 0,0:00:06.00,0:00:12.00,Default,,0,0,0,,做两件事：把跟自启动有关的东西采下来，按规则挑出可疑的
+Dialogue: 0,0:00:12.00,0:00:19.00,Default,,0,0,0,,全程离线，跑在一台 Windows 11 虚拟机里
+Dialogue: 0,0:00:19.00,0:00:24.00,Default,,0,0,0,,先跑分析
+Dialogue: 0,0:00:24.50,0:00:31.00,Default,,0,0,0,,这一步不碰系统，只读采集阶段落下的文件
+Dialogue: 0,0:00:31.00,0:00:40.00,Default,,0,0,0,,注册表启动项、服务、计划任务、账户、网络连接，都在里面
+Dialogue: 0,0:00:40.00,0:00:47.00,Default,,0,0,0,,跑完给三样：命中、线索、时间线
+Dialogue: 0,0:00:47.50,0:00:54.00,Default,,0,0,0,,这台出了 8 条命中、2 条线索
+Dialogue: 0,0:00:55.50,0:01:04.00,Default,,0,0,0,,报告是同一个工具生成的，分六章
+Dialogue: 0,0:01:05.00,0:01:11.50,Default,,0,0,0,,第一章是案件和主机概况：哪台机器、什么时候采的
+Dialogue: 0,0:01:11.50,0:01:16.50,Default,,0,0,0,,第二、三章：采到什么、漏了多少，覆盖率一目了然
+Dialogue: 0,0:01:16.50,0:01:21.00,Default,,0,0,0,,第四章把时间线按类别统计出来
+Dialogue: 0,0:01:21.50,0:01:28.00,Default,,0,0,0,,第五章逐条列可疑点，每条都带规则号和置信度
+Dialogue: 0,0:01:28.00,0:01:36.00,Default,,0,0,0,,这条服务 WinUpdSvc：自动启动，路径在 C:\Users\Public 下
+Dialogue: 0,0:01:36.00,0:01:46.00,Default,,0,0,0,,这条计划任务调 powershell，参数带 -w hidden 和 -enc
+Dialogue: 0,0:01:46.00,0:01:58.00,Default,,0,0,0,,下载目录里那个截图工具也在自启动列表里，没有签名
+Dialogue: 0,0:01:58.00,0:02:08.00,Default,,0,0,0,,每条都写了证据在哪一行、怎么手工核
+Dialogue: 0,0:02:08.00,0:02:17.00,Default,,0,0,0,,5.2 是线索：签名判不了的放这儿，标待研判，不算命中
+Dialogue: 0,0:02:17.00,0:02:30.00,Default,,0,0,0,,第六章写局限：登录之后的进程关联没做
+Dialogue: 0,0:02:30.00,0:02:36.00,Default,,0,0,0,,样本就一台机器、三个快照，说明不了准确率，所以全文不写百分比
+Dialogue: 0,0:02:35.80,0:02:37.60,Default,,0,0,0,,报告和 PDF 都放在 report 目录下
+Dialogue: 0,0:02:37.60,0:02:40.80,Default,,0,0,0,,原始采集、命令和报告，在仓库里能对得上
+Dialogue: 0,0:02:40.80,0:02:44.90,Default,,0,0,0,,就这些，细节都在仓库里

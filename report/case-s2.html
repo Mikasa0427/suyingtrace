@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>溯影 SuyingTrace 现场采集报告 - s2</title>
+<style>
+@page {
+  size: A4;
+  margin: 14mm 12mm;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  background: #ffffff;
+}
+body {
+  margin: 0;
+  padding: 20px 24px;
+  color: #1f2937;
+  background: #ffffff;
+  font-family: "Microsoft YaHei", "微软雅黑", "SimSun", sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.6;
+}
+h1 {
+  margin: 0 0 4px 0;
+  font-size: 19pt;
+  color: #111827;
+  letter-spacing: 1px;
+}
+.subtitle {
+  margin: 0 0 14px 0;
+  color: #4b5563;
+  font-size: 10pt;
+}
+h2 {
+  margin: 22px 0 10px 0;
+  padding-left: 8px;
+  border-left: 4px solid #1d4ed8;
+  font-size: 13pt;
+  color: #111827;
+}
+h3 {
+  margin: 18px 0 8px 0;
+  font-size: 11pt;
+  color: #374151;
+}
+.disclaimer {
+  margin: 10px 0 18px 0;
+  padding: 8px 10px;
+  border: 1px solid #fdba74;
+  border-left: 4px solid #ea580c;
+  background: #fff7ed;
+  color: #7c2d12;
+  font-size: 10pt;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 6px 0 10px 0;
+}
+th, td {
+  border: 1px solid #d1d5db;
+  padding: 5px 8px;
+  text-align: left;
+  vertical-align: top;
+  word-break: break-word;
+}
+thead th {
+  background: #eef2ff;
+  color: #1e3a8a;
+  font-weight: 600;
+}
+table.info th {
+  width: 16%;
+  background: #f3f4f6;
+  color: #374151;
+  font-weight: 600;
+}
+table.kv th {
+  width: 16%;
+  background: #f9fafb;
+  color: #374151;
+  font-weight: 600;
+}
+.num {
+  text-align: right;
+}
+.mono {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 9pt;
+}
+.small {
+  font-size: 9pt;
+}
+.nowrap {
+  white-space: nowrap;
+}
+.card {
+  margin: 10px 0;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #ffffff;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.obj {
+  font-size: 11.5pt;
+  font-weight: 700;
+  color: #111827;
+  margin-right: 4px;
+}
+.badge {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 9pt;
+  line-height: 1.5;
+}
+.badge-rule {
+  border-color: #93c5fd;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-weight: 700;
+}
+.badge-warn {
+  border-color: #fca5a5;
+  background: #fef2f2;
+  color: #b91c1c;
+}
+.chip {
+  display: inline-block;
+  margin: 0 4px 4px 0;
+  padding: 1px 6px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 9.5pt;
+}
+.pre {
+  white-space: pre-wrap;
+}
+.muted {
+  color: #6b7280;
+  font-size: 9.5pt;
+}
+.empty {
+  color: #6b7280;
+  padding: 8px 0;
+}
+.limits {
+  margin: 6px 0 10px 0;
+  padding-left: 22px;
+}
+.limits li {
+  margin: 4px 0;
+}
+.appendix {
+  margin-top: 8px;
+  padding-top: 4px;
+  border-top: 1px dashed #d1d5db;
+}
+footer {
+  margin-top: 26px;
+  padding-top: 8px;
+  border-top: 1px solid #e5e7eb;
+  color: #9ca3af;
+  font-size: 9pt;
+  text-align: center;
+}
+@media print {
+  body {
+    padding: 0;
+  }
+  .card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  section {
+    break-inside: auto;
+  }
+}
+</style>
+</head>
+<body>
+  <header>
+    <h1>溯影 SuyingTrace 现场采集报告</h1>
+    <p class="subtitle">案件：s2　主机：JianYi　工具版本：0.1.0</p>
+  </header>
+
+  <div class="disclaimer">
+    <b>声明：</b>本报告为应急响应现场采集记录，不构成电子数据鉴定意见。不修改系统配置和业务数据、不删除、不自动处置、不发起外联；所有写入仅限指定 case 输出目录；活体采集会改变 atime 等状态。
+  </div>
+
+  <section>
+    <h2>一、案件与主机信息</h2>
+    <table class="info">
+      <tr><th>案件编号</th><td>s2</td><th>主机名</th><td>JianYi</td></tr>
+      <tr><th>采集人</th><td>JianYi</td><th>是否管理员</th><td>是（Y）</td></tr>
+      <tr><th>采集时间（UTC）</th><td colspan="3">2026-12-24T01:06:54Z ～ 2026-12-24T01:06:56Z</td></tr>
+      <tr><th>时区</th><td>UTC+08:00</td><th>系统版本</th><td>Windows-11-10.0.26300-SP0</td></tr>
+      <tr><th>采集目的</th><td colspan="3">自建隔离环境里的教学演练：采一遍 Windows 主机现场，做时间线和研判</td></tr>
+      <tr><th>报告生成时间</th><td colspan="3">2026-12-24 15:54:30 +0800</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>二、采集范围与规则清单</h2>
+    <table class="list">
+      <thead>
+        <tr>
+          <th>规则文件</th>
+          <th>artifact 数</th>
+          <th>source 数</th>
+          <th>执行结果</th>
+          <th>sha256（前 16 位）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>AutoRun.yaml</td><td>2</td><td>104</td><td>ok=46，missing=58</td><td class="mono small">7bc489a2f23b79d1…</td></tr>
+<tr><td>Log.yaml</td><td>1</td><td>1</td><td>ok=1</td><td class="mono small">5f726525fa84560e…</td></tr>
+<tr><td>Network.yaml</td><td>1</td><td>4</td><td>denied=4</td><td class="mono small">2b327144c6c5ac34…</td></tr>
+<tr><td>Process.yaml</td><td>1</td><td>5</td><td>denied=4，unsupported=1</td><td class="mono small">30b1061ea19c4f45…</td></tr>
+<tr><td>Service.yaml</td><td>1</td><td>9</td><td>ok=1，missing=6，denied=1，unsupported=1</td><td class="mono small">a7d41f7558a07dc3…</td></tr>
+<tr><td>TaskScheduler.yaml</td><td>1</td><td>269</td><td>ok=267，missing=1，denied=1</td><td class="mono small">a7e4acdd26db48ec…</td></tr>
+<tr><td>supplement.py</td><td>2</td><td>2</td><td>ok=2</td><td class="mono small">49fe5b9425a1e1b6…</td></tr>
+      </tbody>
+    </table>
+    <p class="muted">
+      这次采了五类：自启动、服务、计划任务、进程、网络，另加日志一类（导出的 evtx）。
+      WMI 这一类不支持，manifest 里标 unsupported，不进研判。
+    </p>
+    <p class="muted">
+      R3 用的服务注册表 <span class="mono">Start</span> / <span class="mono">ImagePath</span>、R2 用的任务 XML，
+      都是 supplement 补采出来的，不是规则文件跑的；manifest 里来源记 <span class="mono">supplement.py</span>，
+      第三章单独列表。上表里 <span class="mono">supplement.py</span> 那行也算补采，不是规则文件。
+    </p>
+    <p class="muted">
+      报告里的数都从 case 目录的 CSV 来：timeline 2328 行，findings 9 条，
+      leads 2 条。
+    </p>
+  </section>
+
+  <section>
+    <h2>三、采集覆盖</h2>
+    <table class="list">
+      <thead>
+        <tr>
+          <th>总 source 数</th>
+          <th>执行成功（ok）</th>
+          <th>策略拒绝（denied）</th>
+          <th>WMI 不支持（unsupported）</th>
+          <th>文件缺失（missing）</th>
+          <th>超时（timeout）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="num">394</td>
+          <td class="num">317</td>
+          <td class="num">10</td>
+          <td class="num">2</td>
+          <td class="num">65</td>
+          <td class="num">0</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="muted">
+      ok 占总数的 80.5%。denied / unsupported / missing / timeout 四个数分开列，
+      不合并，也不从分母里拿掉。denied 和 missing 的对象不进研判，但 manifest 里留着，能追。
+    </p>
+    <h3>结构化补充采集（supplement）</h3>
+    <table class="list">
+      <thead>
+        <tr><th>artifact</th><th>source 数</th><th>执行结果</th><th>字节数</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>SupplementServices</td><td>1</td><td>ok=1</td><td>85760</td></tr>
+<tr><td>SupplementTasks</td><td>1</td><td>ok=1</td><td>55183</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>四、时间线概览</h2>
+    <p>
+      一共 <b>2328</b> 条，从
+      <span class="mono">2026-12-21T08:56:14Z</span> 到
+      <span class="mono">2026-12-24T01:06:56Z</span>（UTC）。
+      时间统一存 UTC，本地时区单独一列。
+    </p>
+    <table class="list">
+      <thead>
+        <tr><th>事件类别</th><th>category</th><th>条数</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>自启动</td><td class="mono">autorun</td><td class="num">7</td></tr>
+<tr><td>服务</td><td class="mono">service</td><td class="num">756</td></tr>
+<tr><td>计划任务</td><td class="mono">scheduled_task</td><td class="num">265</td></tr>
+<tr><td>进程</td><td class="mono">process</td><td class="num">235</td></tr>
+<tr><td>网络</td><td class="mono">network</td><td class="num">211</td></tr>
+<tr><td>登录</td><td class="mono">logon</td><td class="num">852</td></tr>
+<tr><td>账号</td><td class="mono">account</td><td class="num">2</td></tr>
+<tr><td>服务安装</td><td class="mono">service_install</td><td class="num">0</td></tr>
+      </tbody>
+    </table>
+    <h3>Top 10 关键事件</h3>
+    <p class="muted">
+      这张表不是另挑的：先把 findings 引用到的 timeline 行放进来，不够 10 条再按时间补账号创建、
+      Run 键自启动、登录失败。每行都带 <span class="mono">evidence_ref</span>，能回原表对。
+    </p>
+    <table class="list">
+      <colgroup>
+        <col style="width:13%"><col style="width:9%"><col style="width:9%">
+        <col style="width:15%"><col style="width:30%"><col style="width:24%">
+      </colgroup>
+      <thead>
+        <tr>
+          <th>时间（UTC）</th><th>类别</th><th>动作</th><th>对象</th><th>摘要</th><th>来源</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="mono nowrap">2026-12-21T09:15:43Z</td><td class="nowrap">account</td><td class="nowrap">新建账号</td><td>32304</td><td class="small">account=32304; subject_user=JIANYI$</td><td class="mono small">raw/Security.evtx#EventRecordID=20485</td></tr>
+<tr><td class="mono nowrap">2026-12-21T09:22:25Z</td><td class="nowrap">logon</td><td class="nowrap">登录失败</td><td>JianYi</td><td class="small">account=JianYi; logon_type=2; src_ip=127.0.0.1; subject_user=JIANYI$; status=0xc000006d; s</td><td class="mono small">raw/Security.evtx#EventRecordID=24751</td></tr>
+<tr><td class="mono nowrap">2026-12-21T09:22:27Z</td><td class="nowrap">logon</td><td class="nowrap">登录失败</td><td>JianYi</td><td class="small">account=JianYi; logon_type=2; src_ip=127.0.0.1; subject_user=JIANYI$; status=0xc000006d; s</td><td class="mono small">raw/Security.evtx#EventRecordID=24752</td></tr>
+<tr><td class="mono nowrap">2026-12-21T09:22:29Z</td><td class="nowrap">logon</td><td class="nowrap">登录失败</td><td>JianYi</td><td class="small">account=JianYi; logon_type=2; src_ip=127.0.0.1; subject_user=JIANYI$; status=0xc000006d; s</td><td class="mono small">raw/Security.evtx#EventRecordID=24753</td></tr>
+<tr><td class="mono nowrap">2026-12-21T09:22:32Z</td><td class="nowrap">logon</td><td class="nowrap">登录失败</td><td>JianYi</td><td class="small">account=JianYi; logon_type=2; src_ip=127.0.0.1; subject_user=JIANYI$; status=0xc000006d; s</td><td class="mono small">raw/Security.evtx#EventRecordID=24754</td></tr>
+<tr><td class="mono nowrap">2026-12-21T09:24:49Z</td><td class="nowrap">logon</td><td class="nowrap">登录失败</td><td>JianYi</td><td class="small">account=JianYi; logon_type=2; src_ip=; subject_user=JianYi; status=0xc000006d; sub_status=</td><td class="mono small">raw/Security.evtx#EventRecordID=24826</td></tr>
+<tr><td class="mono nowrap">2026-12-21T09:30:37Z</td><td class="nowrap">logon</td><td class="nowrap">登录成功</td><td>JianYi</td><td class="small">account=JianYi; logon_type=2; src_ip=127.0.0.1; subject_user=JIANYI$</td><td class="mono small">raw/Security.evtx#EventRecordID=25305</td></tr>
+<tr><td class="mono nowrap">2026-12-24T00:35:11Z</td><td class="nowrap">account</td><td class="nowrap">新建账号</td><td>test01</td><td class="small">account=test01; subject_user=JianYi</td><td class="mono small">raw/Security.evtx#EventRecordID=31440</td></tr>
+<tr><td class="mono nowrap">2026-12-24T00:44:19Z</td><td class="nowrap">logon</td><td class="nowrap">登录失败</td><td>test01</td><td class="small">account=test01; logon_type=2; src_ip=::1; subject_user=JianYi; status=0xc000006d; sub_stat</td><td class="mono small">raw/Security.evtx#EventRecordID=31519</td></tr>
+<tr><td class="mono nowrap">2026-12-24T00:44:29Z</td><td class="nowrap">logon</td><td class="nowrap">登录失败</td><td>test01</td><td class="small">account=test01; logon_type=2; src_ip=::1; subject_user=JianYi; status=0xc000006d; sub_stat</td><td class="mono small">raw/Security.evtx#EventRecordID=31521</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>五、可疑点</h2>
+    
+    <div class="card">
+      <div class="card-head">
+        <span class="badge badge-rule">R7</span>
+        <span class="obj">JianYi</span>
+        <span class="badge">F001</span>
+        <span class="badge">置信度：高</span>
+        <span class="badge badge-warn">需复核：是（Y）</span>
+        
+      </div>
+      <table class="kv">
+        <tr>
+          <th>规则号</th><td>R7</td>
+          <th>对象</th><td>JianYi</td>
+        </tr>
+        <tr>
+          <th>时间（UTC）</th><td colspan="3">2026-12-21T09:22:25Z</td>
+        </tr>
+        <tr>
+          <th>判断依据</th><td colspan="3">账号 JianYi 在 2026-12-21T09:22:25Z ~ 2026-12-21T09:24:49Z 的 5 分钟窗口内连续 5 次登录失败；随后 10 分钟内登录成功（2026-12-21T09:30:37Z）</td>
+        </tr>
+        <tr>
+          <th>证据引用</th><td colspan="3"><span class="chip">timeline.csv#L167</span> <span class="chip">timeline.csv#L168</span> <span class="chip">timeline.csv#L169</span> <span class="chip">timeline.csv#L170</span> <span class="chip">timeline.csv#L178</span> <span class="chip">raw/Security.evtx#EventRecordID=24826</span> <span class="chip">timeline.csv#L243</span></td>
+        </tr>
+        <tr>
+          <th>如何人工核验</th><td colspan="3" class="pre">事件查看器 → 安全日志 → 筛选 4625 看该账号这几次失败的时间，再筛 4624 看是否在 10 分钟内成功</td>
+        </tr>
+      </table>
+    </div>
+    
+
+    <div class="card">
+      <div class="card-head">
+        <span class="badge badge-rule">R7</span>
+        <span class="obj">test01</span>
+        <span class="badge">F002</span>
+        <span class="badge">置信度：高</span>
+        <span class="badge badge-warn">需复核：是（Y）</span>
+        
+      </div>
+      <table class="kv">
+        <tr>
+          <th>规则号</th><td>R7</td>
+          <th>对象</th><td>test01</td>
+        </tr>
+        <tr>
+          <th>时间（UTC）</th><td colspan="3">2026-12-24T00:44:19Z</td>
+        </tr>
+        <tr>
+          <th>判断依据</th><td colspan="3">账号 test01 在 2026-12-24T00:44:19Z ~ 2026-12-24T00:44:32Z 的 5 分钟窗口内连续 3 次登录失败；随后 10 分钟内登录成功（2026-12-24T00:44:47Z）</td>
+        </tr>
+        <tr>
+          <th>证据引用</th><td colspan="3"><span class="chip">timeline.csv#L1046</span> <span class="chip">timeline.csv#L1047</span> <span class="chip">timeline.csv#L1048</span> <span class="chip">raw/Security.evtx#EventRecordID=31523</span> <span class="chip">timeline.csv#L1049</span></td>
+        </tr>
+        <tr>
+          <th>如何人工核验</th><td colspan="3" class="pre">事件查看器 → 安全日志 → 筛选 4625 看该账号这几次失败的时间，再筛 4624 看是否在 10 分钟内成功</td>
+        </tr>
+      </table>
+    </div>
+    
+
+    <div class="card">
+      <div class="card-head">
+        <span class="badge badge-rule">R3</span>
+        <span class="obj">MDCoreSvc</span>
+        <span class="badge">F003</span>
+        <span class="badge">置信度：高</span>
+        <span class="badge badge-warn">需复核：是（Y）</span>
+        
+      </div>
+      <table class="kv">
+        <tr>
+          <th>规则号</th><td>R3</td>
+          <th>对象</th><td>MDCoreSvc</td>
+        </tr>
+        <tr>
+          <th>时间（UTC）</th><td colspan="3">2026-12-24T01:06:54Z</td>
+        </tr>
+        <tr>
+          <th>判断依据</th><td colspan="3">服务 MDCoreSvc 启动类型为自动，ImagePath 指向 C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.26110.10-0\MpDefenderCoreService.exe，不在系统目录或 Program Files 下</td>
+        </tr>
+        <tr>
+          <th>证据引用</th><td colspan="3"><span class="chip">supplement/services.csv#L301</span></td>
+        </tr>
+        <tr>
+          <th>如何人工核验</th><td colspan="3" class="pre">1) 管理员 PowerShell 执行 sc.exe qc MDCoreSvc，看 START_TYPE 与 BINARY_PATH_NAME；2) 打开 regedit 查看 HKLM\SYSTEM\CurrentControlSet\Services\MDCoreSvc 的 Start 与 ImagePath；3) 确认 Start=2，且 ImagePath 不在 Windows/Program Files 目录下。</td>
+        </tr>
+      </table>
+    </div>
+    
+
+    <div class="card">
+      <div class="card-head">
+        <span class="badge badge-rule">R3</span>
+        <span class="obj">WinDefend</span>
+        <span class="badge">F004</span>
+        <span class="badge">置信度：高</span>
+        <span class="badge badge-warn">需复核：是（Y）</span>
+        
+      </div>
+      <table class="kv">
+        <tr>
+          <th>规则号</th><td>R3</td>
+          <th>对象</th><td>WinDefend</td>
+        </tr>
+        <tr>
+          <th>时间（UTC）</th><td colspan="3">2026-12-24T01:06:54Z</td>
+        </tr>
+        <tr>
+          <th>判断依据</th><td colspan="3">服务 WinDefend 启动类型为自动，ImagePath 指向 C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.26110.10-0\MsMpEng.exe，不在系统目录或 Program Files 下</td>
+        </tr>
+        <tr>
+          <th>证据引用</th><td colspan="3"><span class="chip">supplement/services.csv#L704</span></td>
+        </tr>
+        <tr>
+          <th>如何人工核验</th><td colspan="3" class="pre">1) 管理员 PowerShell 执行 sc.exe qc WinDefend，看 START_TYPE 与 BINARY_PATH_NAME；2) 打开 regedit 查看 HKLM\SYSTEM\CurrentControlSet\Services\WinDefend 的 Start 与 ImagePath；3) 确认 Start=2，且 ImagePath 不在 Windows/Program Files 目录下。</td>
+        </tr>
+      </table>
+    </div>
+    
+
+    <div class="card">
+      <div class="card-head">
+        <span class="badge badge-rule">R6</span>
+        <span class="obj">32304</span>
+        <span class="badge">F005</span>
+        <span class="badge">置信度：中</span>
+        <span class="badge badge-warn">需复核：是（Y）</span>
+        
+      </div>
+      <table class="kv">
+        <tr>
+          <th>规则号</th><td>R6</td>
+          <th>对象</th><td>32304</td>
+        </tr>
+        <tr>
+          <th>时间（UTC）</th><td colspan="3">2026-12-21T09:15:43Z</td>
+        </tr>
+        <tr>
+          <th>判断依据</th><td colspan="3">账号 32304 于 2026-12-21T09:15:43Z 被创建，创建者 JIANYI$</td>
+        </tr>
+        <tr>
+          <th>证据引用</th><td colspan="3"><span class="chip">timeline.csv#L114</span> <span class="chip">raw/Security.evtx#EventRecordID=20485</span></td>
+        </tr>
+        <tr>
+          <th>如何人工核验</th><td colspan="3" class="pre">事件查看器 → Windows 日志 → 安全 → 筛选 4720 看「新帐户」与「主题」；再筛该账号 4624 看是否在 10 分钟内</td>
+        </tr>
+      </table>
+    </div>
+    
+
+    <div class="card">
+      <div class="card-head">
+        <span class="badge badge-rule">R6</span>
+        <span class="obj">test01</span>
+        <span class="badge">F006</span>
+        <span class="badge">置信度：中</span>
+        <span class="badge badge-warn">需复核：是（Y）</span>
+        
+      </div>
+      <table class="kv">
+        <tr>
+          <th>规则号</th><td>R6</td>
+          <th>对象</th><td>test01</td>
+        </tr>
+        <tr>
+          <th>时间（UTC）</th><td colspan="3">2026-12-24T00:35:11Z</td>
+        </tr>
+        <tr>
+          <th>判断依据</th><td colspan="3">账号 test01 于 2026-12-24T00:35:11Z 被创建，创建者 JianYi；10 分钟内同账号出现 4624（2026-12-24T00:44:47Z）</td>
+        </tr>
+        <tr>
+          <th>证据引用</th><td colspan="3"><span class="chip">timeline.csv#L1024</span> <span class="chip">raw/Security.evtx#EventRecordID=31440</span> <span class="chip">timeline.csv#L1049</span></td>
+        </tr>
+        <tr>
+          <th>如何人工核验</th><td colspan="3" class="pre">事件查看器 → Windows 日志 → 安全 → 筛选 4720 看「新帐户」与「主题」；再筛该账号 4624 看是否在 10 分钟内</td>
+        </tr>
+      </table>
+    </div>
+    
+
+    <div class="card">
+      <div class="card-head">
+        <span class="badge badge-rule">R5</span>
+        <span class="obj">pid:1948</span>
+        <span class="badge">F007</span>
+        <span class="badge">置信度：中</span>
+        <span class="badge badge-warn">需复核：是（Y）</span>
+        <span class="badge badge-warn">回环模拟，非真实外联</span>
+      </div>
+      <table class="kv">
+        <tr>
+          <th>规则号</th><td>R5</td>
+          <th>对象</th><td>pid:1948</td>
+        </tr>
+        <tr>
+          <th>时间（UTC）</th><td colspan="3">2026-12-24T01:04:56Z</td>
+        </tr>
+        <tr>
+          <th>判断依据</th><td colspan="3">进程 %TEMP%\svc.exe（pid=1948）位于临时目录且无有效数字签名（status=unsigned）；存在 ESTABLISHED 连接 127.0.0.1:53614（仅回环）</td>
+        </tr>
+        <tr>
+          <th>证据引用</th><td colspan="3"><span class="chip">timeline.csv#L1347</span> <span class="chip">timeline.csv#L2218</span></td>
+        </tr>
+        <tr>
+          <th>如何人工核验</th><td colspan="3" class="pre">任务管理器 → 详细信息 → 找 pid 1948 → 看映像路径；再 netstat -ano | findstr :1948 对照连接</td>
+        </tr>
+      </table>
+    </div>
+    
+
+    <div class="card">
+      <div class="card-head">
+        <span class="badge badge-rule">R1</span>
+        <span class="obj">ScreenCapture</span>
+        <span class="badge">F008</span>
+        <span class="badge">置信度：中</span>
+        <span class="badge badge-warn">需复核：是（Y）</span>
+        
+      </div>
+      <table class="kv">
+        <tr>
+          <th>规则号</th><td>R1</td>
+          <th>对象</th><td>ScreenCapture</td>
+        </tr>
+        <tr>
+          <th>时间（UTC）</th><td colspan="3">2026-12-24T01:06:54Z</td>
+        </tr>
+        <tr>
+          <th>判断依据</th><td colspan="3">ScreenCapture 指向 %USERPROFILE%\Downloads\ScreenCapture.exe，位于用户可写目录 %USERPROFILE%\Downloads；文件无有效数字签名（status=unsigned）</td>
+        </tr>
+        <tr>
+          <th>证据引用</th><td colspan="3"><span class="chip">timeline.csv#L1357</span> <span class="chip">manifest.csv#L6</span></td>
+        </tr>
+        <tr>
+          <th>如何人工核验</th><td colspan="3" class="pre">1) 打开 regedit，定位 HKCU\Software\Microsoft\Windows\CurrentVersion\Run（或 RunOnce 等自启动键），看值名 ScreenCapture 的数据；2) 确认数据指向 %USERPROFILE%\Downloads\ScreenCapture.exe，且路径在用户可写目录；3) 运行 python -m suyingtrace sigtest &quot;C:\Users\32304\Downloads\ScreenCapture.exe&quot;，确认 status=unsigned。</td>
+        </tr>
+      </table>
+    </div>
+    
+
+    <div class="card">
+      <div class="card-head">
+        <span class="badge badge-rule">R1</span>
+        <span class="obj">doubao</span>
+        <span class="badge">F009</span>
+        <span class="badge">置信度：中</span>
+        <span class="badge badge-warn">需复核：是（Y）</span>
+        
+      </div>
+      <table class="kv">
+        <tr>
+          <th>规则号</th><td>R1</td>
+          <th>对象</th><td>doubao</td>
+        </tr>
+        <tr>
+          <th>时间（UTC）</th><td colspan="3">2026-12-24T01:06:54Z</td>
+        </tr>
+        <tr>
+          <th>判断依据</th><td colspan="3">doubao 指向 %LOCALAPPDATA%\Doubao\Application\Doubao.exe，位于用户可写目录 %LOCALAPPDATA%；文件无有效数字签名（status=invalid）</td>
+        </tr>
+        <tr>
+          <th>证据引用</th><td colspan="3"><span class="chip">timeline.csv#L1356</span> <span class="chip">manifest.csv#L6</span></td>
+        </tr>
+        <tr>
+          <th>如何人工核验</th><td colspan="3" class="pre">1) 打开 regedit，定位 HKCU\Software\Microsoft\Windows\CurrentVersion\Run（或 RunOnce 等自启动键），看值名 doubao 的数据；2) 确认数据指向 %LOCALAPPDATA%\Doubao\Application\Doubao.exe，且路径在用户可写目录；3) 运行 python -m suyingtrace sigtest &quot;C:\Users\32304\AppData\Local\Doubao\Application\Doubao.exe&quot;，确认 status=invalid。</td>
+        </tr>
+      </table>
+    </div>
+    
+    <h3>待核查线索（leads，不计入 findings）</h3>
+<table class="list">
+<thead><tr><th>lead_id</th><th>规则</th><th>对象</th><th>满足条件</th><th>需复核</th><th>说明</th><th>证据引用</th></tr></thead>
+<tbody>
+<tr><td>L001</td><td>R1</td><td>OneDrive</td><td>A_only</td><td>Y</td><td>路径位于用户可写目录，但签名为 valid</td><td>[&quot;timeline.csv#L1355&quot;,&quot;manifest.csv#L6&quot;]</td></tr>
+<tr><td>L002</td><td>R1</td><td>SecurityHealth</td><td>B_unknown</td><td>Y</td><td>签名无法判定，不作为无签名处理</td><td>[&quot;timeline.csv#L1360&quot;,&quot;manifest.csv#L10&quot;]</td></tr>
+</tbody>
+</table>
+  </section>
+
+  <section>
+    <h2>六、局限与未覆盖</h2>
+    <ol class="limits">
+      <li>没采 4688（进程创建）和 4104（PowerShell 脚本块），进程只能看到采集那一刻的快照，父子关系、时间先后都补不出来。</li>
+<li>登录之后的进程关联这条没做，报告里也没有这块分析。</li>
+<li>WMI 这一类源不支持，manifest 里标 unsupported，不进研判。</li>
+<li>4625、4720 靠审核策略，目标机没开审核就没有这两类事件。本机在 S2 前按 GUID 开了；没开的机器，报告这里只写「数据缺失」，不猜。</li>
+<li>活体采集本身的毛病：会动 atime；进程表重启就没了；rootkit 能骗过它；R3 展开路径靠当前环境变量，换台机器跑结果可能不一样。</li>
+<li>这次没导 System.evtx，7045（服务安装）是 0。R3 判服务看的是注册表 supplement，不靠 7045。</li>
+    </ol>
+    <p class="muted">
+      这六条是这轮采集的边界。没写进来的，不代表没问题，只是没覆盖到。
+    </p>
+  </section>
+
+  <section class="appendix">
+    <h2>附录　manifest 哈希清单与规则文件哈希</h2>
+    <p class="muted">manifest 前 20 行，sha256 只截前 32 位；完整清单在
+      <span class="mono">manifest.csv</span>。</p>
+    <table class="list">
+      <thead>
+        <tr><th>target</th><th>status</th><th>bytes</th><th>sha256（截断）</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="small">C:\Users\32304\AppData\Roaming\Microsoft\Windows\Start</td><td>missing</td><td class="num"></td><td class="mono small"></td></tr>
+<tr><td class="small">C:\Users\test01\AppData\Roaming\Microsoft\Windows\Start</td><td>missing</td><td class="num"></td><td class="mono small"></td></tr>
+<tr><td class="small">C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Startup</td><td>ok</td><td class="num">215</td><td class="mono small">b6ae5d70feae05385e3885b964f7d4fe</td></tr>
+<tr><td class="small">C:\Users\Default\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup</td><td>missing</td><td class="num"></td><td class="mono small"></td></tr>
+<tr><td class="small">HKEY_USERS\S-1-5-21-3796215882-1872907090-1143616318-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Run</td><td>ok</td><td class="num">906</td><td class="mono small">c9ba0124ecf3eb56c17f369cf0c8ed67</td></tr>
+<tr><td class="small">HKEY_USERS\S-1-5-21-3796215882-1872907090-1143616318-1002\SOFTWARE\Microsoft\Windows\CurrentVersion\Run</td><td>ok</td><td class="num">213</td><td class="mono small">aa5e9ca11600ec6eebee01d53043f546</td></tr>
+<tr><td class="small">HKEY_USERS\S-1-5-21-3796215882-1872907090-1143616318-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce</td><td>ok</td><td class="num">35</td><td class="mono small">3f581f77221b458a964b62949b3c5502</td></tr>
+<tr><td class="small">HKEY_USERS\S-1-5-21-3796215882-1872907090-1143616318-1002\SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce</td><td>missing</td><td class="num"></td><td class="mono small"></td></tr>
+<tr><td class="small">HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Run</td><td>ok</td><td class="num">332</td><td class="mono small">8c5b85279e70038ff57bb5116cf86c86</td></tr>
+<tr><td class="small">HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce</td><td>ok</td><td class="num">35</td><td class="mono small">3f581f77221b458a964b62949b3c5502</td></tr>
+<tr><td class="small">HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnceEx</td><td>missing</td><td class="num"></td><td class="mono small"></td></tr>
+<tr><td class="small">HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Run</td><td>ok</td><td class="num">35</td><td class="mono small">3f581f77221b458a964b62949b3c5502</td></tr>
+<tr><td class="small">HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\RunOnce</td><td>ok</td><td class="num">35</td><td class="mono small">3f581f77221b458a964b62949b3c5502</td></tr>
+<tr><td class="small">HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\RunOnceEx</td><td>missing</td><td class="num"></td><td class="mono small"></td></tr>
+<tr><td class="small">HKEY_USERS\S-1-5-21-3796215882-1872907090-1143616318-1001\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer\Run</td><td>missing</td><td class="num"></td><td class="mono small"></td></tr>
+<tr><td class="small">HKEY_USERS\S-1-5-21-3796215882-1872907090-1143616318-1002\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer\Run</td><td>missing</td><td class="num"></td><td class="mono small"></td></tr>
+<tr><td class="small">HKEY_USERS\S-1-5-21-3796215882-1872907090-1143616318-1001\Software\Microsoft\Windows NT\CurrentVersion\Windows\Load</td><td>missing</td><td class="num"></td><td class="mono small"></td></tr>
+<tr><td class="small">HKEY_USERS\S-1-5-21-3796215882-1872907090-1143616318-1002\Software\Microsoft\Windows NT\CurrentVersion\Windows\Load</td><td>missing</td><td class="num"></td><td class="mono small"></td></tr>
+<tr><td class="small">HKEY_USERS\S-1-5-21-3796215882-1872907090-1143616318-1001\Software\Microsoft\Windows NT\CurrentVersion\Windows\Run</td><td>missing</td><td class="num"></td><td class="mono small"></td></tr>
+<tr><td class="small">HKEY_USERS\S-1-5-21-3796215882-1872907090-1143616318-1002\Software\Microsoft\Windows NT\CurrentVersion\Windows\Run</td><td>missing</td><td class="num"></td><td class="mono small"></td></tr>
+      </tbody>
+    </table>
+    <h3>规则文件 SHA-256</h3>
+    <table class="list">
+      <thead>
+        <tr><th>规则文件</th><th>sha256</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>AutoRun.yaml</td><td class="mono">7bc489a2f23b79d1226cec840c541dee947e8c9694d8dc2e445d98d22dfa178b</td></tr>
+<tr><td>Log.yaml</td><td class="mono">5f726525fa84560ebcec170af825c9eaf35b57547ac43ec7494feae013760d74</td></tr>
+<tr><td>Network.yaml</td><td class="mono">2b327144c6c5ac34277efba628d7c2a827b0c16ad45fc9371c0f34fc5c6f9147</td></tr>
+<tr><td>Process.yaml</td><td class="mono">30b1061ea19c4f45e34221a5771672f3a8869b789e6fea3f75c3690315f9929a</td></tr>
+<tr><td>Service.yaml</td><td class="mono">a7d41f7558a07dc31941882431b11e28001be25f2d9d89fa7e0998dbc707a2fe</td></tr>
+<tr><td>TaskScheduler.yaml</td><td class="mono">a7e4acdd26db48ec373b04fa018bc3e7c326c3e1a723e8cd7ff819502f58b02f</td></tr>
+<tr><td>supplement.py</td><td class="mono">49fe5b9425a1e1b660d6175471fc2dbb9da82b1e5f3b5690028d7070e350ba44</td></tr>
+      </tbody>
+    </table>
+    <h3>工具与环境</h3>
+    <table class="info">
+      <tr><th>工具版本</th><td>0.1.0</td><th>Python</th><td>3.12.10</td></tr>
+      <tr><th>操作系统</th><td>Windows-11-10.0.26300-SP0</td><th>主机名</th><td>JianYi</td></tr>
+      <tr><th>时区</th><td>UTC+08:00</td><th>case 目录</th><td class="mono">cases\s2</td></tr>
+      <tr><th>审核策略</th><td colspan="3">
+        审核策略用 <span class="mono">auditpol /get /category:*</span> 导出，放在
+        <span class="mono">scenarios\</span> 下；采集前后的一致性比对放到 Section 12 做。
+      </td></tr>
+    </table>
+  </section>
+
+  <footer>
+    溯影 SuyingTrace · 本报告由程序自动生成，仅供应急响应现场记录与人工复核使用。
+  </footer>
+</body>
+</html>
