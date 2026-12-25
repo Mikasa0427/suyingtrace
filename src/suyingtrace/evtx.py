@@ -61,14 +61,15 @@ def _parse_event_time(text: str):
 
 
 def _time_fields(dt) -> tuple[str, str, str]:
-    """返回 (ts_utc, ts_local, tz)，本地时间按运行机器的时区换算。"""
+    """返回 (ts_utc, ts_local, tz)，与 timeline.py 的格式保持一致。
+
+    ts_local 固定按 UTC+8 换算，不看运行机器的时区。
+    """
     if dt is None:
         return "", "", "UTC+08:00"
     ts_utc = dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    local = dt.astimezone()
-    label = local.strftime("%z")
-    tz = f"UTC{label[:3]}:{label[3:]}" if len(label) == 5 else "UTC+08:00"
-    return ts_utc, local.strftime("%Y-%m-%d %H:%M:%S"), tz
+    ts_local = dt.astimezone(LOCAL_TZ).strftime("%Y-%m-%d %H:%M:%S")
+    return ts_utc, ts_local, "UTC+08:00"
 
 
 def _extract_event_data(root) -> dict[str, str]:
